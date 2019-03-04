@@ -5,6 +5,11 @@ Pep9Micro has changed Pep9's OS is several ways.
 * Each of the I/O ports are now two bytes wide.
 * NOP0 is now a native instruction.
 
+# Clear index register on trap
+In Pep9, there exists a bug in the operating system caused when the hi order byte of the index register contains a non-zero value and a nonunary trap is triggered. The junk in the hi order byte causes the index call in the trap handler to fail.
+
+The issue is described in more depth [here](https://github.com/StanWarford/pep9micro/wiki/Pep9-OS-Bug).
+
 # Increment PC on nonunary trap
 Pep9Micro's operating system now increments the program counter by two for nonunary traps. In previous versions of Pep9, the hardware was responsible for detecting nonunary traps, and then increment the program counter accordingly.
 
