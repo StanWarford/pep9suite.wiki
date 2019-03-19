@@ -22,4 +22,4 @@ While moving the PC incrementation to the OS requires more instructions to execu
 # NOP0 is now a native instruction
 In Pep/9, NOP0 is specified as a unary no-operation trap. While designing Pep9Micro, it was noticed that a NOP was necessary form aligning call targets to the correct byte boundaries. NOP0 and NOP1 were the only unary instructions that performed no meaningful work, but the overhead incurred by the trap would outweigh the benefit of aligning call targets by an order of magnitude.
 
-So, for this reason, NOP0 has been repurposed as a native unary no-opeation.
+So, for this reason, NOP0 has been repurposed as a native unary no-operation.
