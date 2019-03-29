@@ -4,6 +4,7 @@ Pep9Micro has changed Pep9's OS is several ways.
 * .ALIGN's work before a burn.
 * Each of the I/O ports are now two bytes wide.
 * NOP0 is now a native instruction.
+* LDBA charIn,d will load an EOT if there is no buffered input.
 
 # Clear index register on trap
 In Pep9, there exists a bug in the operating system caused when the hi order byte of the index register contains a non-zero value and a nonunary trap is triggered. The junk in the hi order byte causes the index call in the trap handler to fail.
