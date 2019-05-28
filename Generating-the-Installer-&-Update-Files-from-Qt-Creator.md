@@ -10,6 +10,6 @@ Install an up-to-date version of the open-source licensed [Qt Framework](https:/
 # Windows
 # Mac OS
 # Linux
-Newer versions of Ubuntu (18.04 and higher) require additional configuration after installing. Follow the directions on [the Qt wiki](https://wiki.qt.io/Install_Qt_5_on_Ubuntu) for step-by-step instructions.
+Newer versions of Ubuntu (18.04 and higher) require additional configuration after installing. Follow the directions on [the Qt wiki](https://wiki.qt.io/Install_Qt_5_on_Ubuntu) for step-by-step instructions. This sequence of instructions amounts to `sudo apt-get install build-essential libfontconfig1 mesa-common-dev libglu1-mesa-dev`
 Qt does not ship with a default deploy tool for Linux. For this reason, we rely on LinuxdeployQt.
 To install these deploy tools, download the latest release from [Github](https://github.com/probonopd/linuxdeployqt/releases).
