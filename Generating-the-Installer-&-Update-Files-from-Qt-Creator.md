@@ -5,6 +5,7 @@
 # All platforms
 Install an up-to-date version of the open-source licensed [Qt Framework](https://www.qt.io/download).
 * We require a version of Qt above 5.11.0. We are not backwards compatible with versions equal to or below 5.10.x
+* We require the Qt Web Engine package be installed.
 * We utilize the [Qt Installer Framework (version 3.1)](https://doc.qt.io/qtinstallerframework/index.html) to build installers for Pep applications. It is installed via the same installer tool as the Qt framework.
 # Windows
 # Mac OS
