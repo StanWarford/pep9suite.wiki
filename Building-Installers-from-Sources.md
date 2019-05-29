@@ -40,18 +40,23 @@ In order to integrate best with Qt Creator, our deployment may be triggered by p
 7. Now you may switch back to the "Edit" or "Debug" tabs and resume normal programming. If you want to change which build configuration is active, you may click on the laptop/computer in the bottom left of Qt Creator, and you will be able to switch the active application and active build kit. ![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/change-kit.png)
 
 Please note that that these steps must be repeated for every version of Qt you intend to deploy with.
-If you intend to re-create an installer, the `clean` feature is not currently supported, please delete the entire build directory and build again.
+
+**NOTE** If you intend to re-create an installer, the `clean` feature is not currently supported, please delete the entire build directory and build again.
+
 ## Deployment Options
 `DEPLOY_OPT` can be assigned several values
 *`qtifw_installer`: Works Windows and Mac OS. This will generate an installer like the one used to install Qt. It installs the application, and will install a maintenance tool to uninstall the application. This is well suited for **Windows**.
 *`dmg_installer`: Only works on Mac OS. This will bundle an an app's dependencies internally, and package the app in a compressed DMG. This follows the standard Mac OS methodology for installing applications.
 *`appimg_installer`: Only works on Linux. This will bundle an an app's dependencies internally, and package the app as an AppImage. This is currently the only way we have for shipping working applications in Linux.
+
 ## Windows Deployment
 As part of the deployment & installation process on Windows, we include & install a current MSVC C++ redistributable. This feature is provided on a per-package basis, meaning [Pep9](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9/install.js), [Pep9CPU](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9cpu/install.js), [Pep9Micro](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9micro/install.js), and [Pep9Term](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9term/install.js) each install their own redistributable. If the installer finds a newer or current MSVC version, it will not install the C++ redistributable.
 
 Occasionally, the name of the redistributable executable changes (notably when changing between version of Microsoft Visual Studio). When this occurs, each of the files linked above must be updated.
+
 ## Mac Deployment
 While building and deploying a DMG installer, Qt Creator might create multiple warnings similar to `checkpoint search: largest xid 6, best xid 6 @ 3`. The error may be safely ignored, and will not occur when attempting to build a QT IFW installer.
+
 ## Linux Deployment
 Qt does not ship with a default deploy tool for Linux. For this reason, we rely on [linuxdeployqt](https://github.com/probonopd/linuxdeployqt/releases).
 
