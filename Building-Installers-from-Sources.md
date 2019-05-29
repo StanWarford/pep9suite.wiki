@@ -1,10 +1,10 @@
 # Supported Operating Systems
 For the Pep9Suite, we support builds on the following platforms:
-* [Windows](#Windows-Development)
-* [Mac OS](#Mac-OS-Development)
-* [Linux](#Linux-Development)
+* [Windows](#Windows-Development), using Microsoft Visual Studio 2015+.
+* [Mac OS](#Mac-OS-Development), using GCC or Clang.
+* [Linux](#Linux-Development), using Ubuntu 16.04+ or other distributions shipping [glibc 2.23](https://www.gnu.org/software/libc/).
 
-In addition to building, we also provide methods to [automate deployment](#Deployment) for these operating systems.
+In addition to building, we also provide methods to [automate deployment](#Deployment) for these platforms.
 # Building
 ## General Build Instructions
 Install an up-to-date version of the open-source licensed [Qt Framework](https://www.qt.io/download).
