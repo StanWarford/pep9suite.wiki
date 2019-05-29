@@ -45,9 +45,9 @@ Please note that that these steps must be repeated for every version of Qt you i
 
 ## Deployment Options
 `DEPLOY_OPT` can be assigned several values
-*`qtifw_installer`: Works Windows and Mac OS. This will generate an installer like the one used to install Qt. It installs the application, and will install a maintenance tool to uninstall the application. This is well suited for **Windows**.
-*`dmg_installer`: Only works on Mac OS. This will bundle an an app's dependencies internally, and package the app in a compressed DMG. This follows the standard Mac OS methodology for installing applications.
-*`appimg_installer`: Only works on Linux. This will bundle an an app's dependencies internally, and package the app as an AppImage. This is currently the only way we have for shipping working applications in Linux.
+* `qtifw_installer`: Works Windows and Mac OS. This will generate an installer like the one used to install Qt. It installs the application, and will install a maintenance tool to uninstall the application. This is well suited for **Windows**.
+* `dmg_installer`: Only works on Mac OS. This will bundle an an app's dependencies internally, and package the app in a compressed DMG. This follows the standard Mac OS methodology for installing applications.
+* `appimg_installer`: Only works on Linux. This will bundle an an app's dependencies internally, and package the app as an AppImage. This is currently the only way we have for shipping working applications in Linux.
 
 ## Windows Deployment
 As part of the deployment & installation process on Windows, we include & install a current MSVC C++ redistributable. This feature is provided on a per-package basis, meaning [Pep9](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9/install.js), [Pep9CPU](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9cpu/install.js), [Pep9Micro](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9micro/install.js), and [Pep9Term](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9term/install.js) each install their own redistributable. If the installer finds a newer or current MSVC version, it will not install the C++ redistributable.
