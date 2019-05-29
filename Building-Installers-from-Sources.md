@@ -19,7 +19,7 @@ With some configuration Qt Creator can be set up to [automate deployment](#Deplo
 ## Windows Development
 On Windows, we support building projects with MinGW or MSVC build tools. However, due to limitations in our automated deployment process, we only support deployment with MSVC.
 ## Mac OS Development
-
+On Mac OS, we place no restrictions on build configurations.
 ## Linux Development
 Versions of Ubuntu newer than 16.04 (and other Debian derivatives) require additional configuration after installing the Qt framework. [The Qt wiki](https://wiki.qt.io/Install_Qt_5_on_Ubuntu) provides detailed instructions for how to configure a build environment. In summary, one must execute the following `sudo apt install build-essential libfontconfig1 mesa-common-dev libglu1-mesa-dev`.
 
