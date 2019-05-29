@@ -25,6 +25,33 @@ Versions of Ubuntu newer than 16.04 (and other Debian derivatives) require addit
 
 # Deployment
 ## Deploying on all platforms
+In order to integrate best with Qt Creator, our deployment may be triggered by passing additional command line parameters to qmake. 
+1. First, we must open the projects tab. ![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/projects-tab.png)
+
+2. From the projects tab, we want to create a new build configuration based on Release.![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/add-config.png)
+
+3. A dialog will pop up and request a name for the new build configuration. A good name for this would be `Installer`. ![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/name-config.png)
+4. After creating this build configuration, Qt Creator will switch to it. ![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/show-config.png)
+
+5. In the new build configuration, we want to expand the details of the QMake build step. ![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/open-details.png)
+
+6. From here, we may add various deploy options via the `DEPLOY_OPT` parameter. We currently support several [kinds of deployments](#Deployment-Options), which are described in detail below. For most instances, `DEPLOY_OPT+=qtifw_installer` will suffice. Ensure that there are no spaces on either side of the `+=`. ![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/modified-config.png)
+
+7. Now you may switch back to the "Edit" or "Debug" tabs and resume normal programming. If you want to change which build configuration is active, you may click on the laptop/computer in the bottom left of Qt Creator, and you will be able to switch the active application and active build kit. ![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/change-kit.png)
+
+Please note that that these steps must be repeated for every version of Qt you intend to deploy with.
+If you intend to re-create an installer, the `clean` feature is not currently supported, please delete the entire build directory and build again.
+## Deployment Options
+`DEPLOY_OPT` can be assigned several values
+*`qtifw_installer`: Works Windows and Mac OS. This will generate an installer like the one used to install Qt. It installs the application, and will install a maintenance tool to uninstall the application. This is well suited for **Windows**.
+*`dmg_installer`: Only works on Mac OS. This will bundle an an app's dependencies internally, and package the app in a compressed DMG. This follows the standard Mac OS methodology for installing applications.
+*`appimg_installer`: Only works on Linux. This will bundle an an app's dependencies internally, and package the app as an AppImage. This is currently the only way we have for shipping working applications in Linux.
+## Windows Deployment
+As part of the deployment & installation process on Windows, we include & install a current MSVC C++ redistributable. This feature is provided on a per-package basis, meaning [Pep9](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9/install.js), [Pep9CPU](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9cpu/install.js), [Pep9Micro](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9micro/install.js), and [Pep9Term](https://github.com/StanWarford/pep9suite/blob/master/installer/packages/pep9term/install.js) each install their own redistributable. If the installer finds a newer or current MSVC version, it will not install the C++ redistributable.
+
+Occasionally, the name of the redistributable executable changes (notably when changing between version of Microsoft Visual Studio). When this occurs, each of the files linked above must be updated.
+## Mac Deployment
+While building and deploying a DMG installer, Qt Creator might create multiple warnings similar to `checkpoint search: largest xid 6, best xid 6 @ 3`. The error may be safely ignored, and will not occur when attempting to build a QT IFW installer.
 ## Linux Deployment
 Qt does not ship with a default deploy tool for Linux. For this reason, we rely on [linuxdeployqt](https://github.com/probonopd/linuxdeployqt/releases).
 
@@ -34,4 +61,4 @@ To take advantage of this script, one should `cd` to the `Pep9Suite` directory, 
 
 Now that all dependencies have been collected, one must open up the `linuxdeployqt` project, which is placed under the same parent as `Pep9Suite`. For each Qt kit that you would like to deploy, build the project. Then, open the build directory in a terminal, and execute `sudo make install`. This will copy `linuxdeployqt` into the associated Qt kit, making it available to Qt Creator.
 
-From here, follow 
+From here, deployment [follows as normal on other platforms](#Deploying-on-all-platforms).
