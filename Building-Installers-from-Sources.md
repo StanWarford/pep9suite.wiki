@@ -57,6 +57,13 @@ Occasionally, the name of the redistributable executable changes (notably when c
 ## Mac Deployment
 While building and deploying a DMG installer, Qt Creator might create multiple warnings similar to `checkpoint search: largest xid 6, best xid 6 @ 3`. The error may be safely ignored, and will not occur when attempting to build a QT IFW installer.
 
+Additionally, code signing may be automated on Macs by adding an additional `SIGN_KEY` parameter to QMake. The value of SIGN_KEY should be the name of the certificate you would like to sign your application with. For example, given a certificate named Mac Developer, the parameter passed to QMake would be `SIGN_KEY += "Mac Developer"`
+![](https://github.com/StanWarford/pep9suite/blob/master/docs/installer-help/mac-keychain-image.png)
+
+At this time, notarization is not automated. This step must be performed manually from command line on the DMG files created by the build process.
+
+See [Apple's website](https://developer.apple.com/documentation/xcode/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow) for more details.
+
 ## Linux Deployment
 Qt does not ship with a default deploy tool for Linux. For this reason, we rely on [linuxdeployqt](https://github.com/probonopd/linuxdeployqt/releases).
 
