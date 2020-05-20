@@ -73,4 +73,7 @@ To take advantage of this script, one should `cd` to the `Pep9Suite` directory, 
 
 Now that all dependencies have been collected, one must open up the `linuxdeployqt` project, which is placed under the same parent as `Pep9Suite`. For each Qt kit that you would like to deploy, build the project. Then, open the build directory in a terminal, and execute `sudo make install`. This will copy `linuxdeployqt` into the associated Qt kit, making it available to Qt Creator.
 
+Alternatively, you may use the `linux_fhs` flag to create the correct directory structure without running the deployment tool.
+This will allow you to perform greater control over the deployment process.
+
 From here, deployment [follows as normal on other platforms](#Deploying-on-all-platforms).
